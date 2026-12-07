@@ -1,4 +1,4 @@
-"""Basic API smoke tests for Phase 1."""
+"""Basic API smoke tests."""
 
 from fastapi.testclient import TestClient
 
@@ -16,9 +16,9 @@ def test_health_endpoint():
     assert "supabase_configured" in payload
 
 
-def test_optimization_status_placeholder():
+def test_optimization_status_active():
     response = client.get("/api/v1/optimization/status")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["implemented"] is False
+    assert payload["implemented"] is True
     assert payload["phase"] == "Phase 2"

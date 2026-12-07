@@ -59,3 +59,25 @@ class ProjectService:
             .execute()
         )
         return response.data[0] if response.data else None
+
+    def get_project(self, user_id: str, project_id: UUID) -> Optional[Dict[str, Any]]:
+        client = self._require_client()
+        response = (
+            client.table(self.TABLE)
+            .select("*")
+            .eq("id", str(project_id))
+            .eq("user_id", user_id)
+            .execute()
+        )
+        return response.data[0] if response.data else None
+
+    def delete_project(self, user_id: str, project_id: UUID) -> bool:
+        client = self._require_client()
+        response = (
+            client.table(self.TABLE)
+            .delete()
+            .eq("id", str(project_id))
+            .eq("user_id", user_id)
+            .execute()
+        )
+        return bool(response.data)

@@ -1,12 +1,12 @@
 """Container management service (Phase 1 Supabase-backed scaffold)."""
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 from uuid import UUID
 
 from fastapi import HTTPException, status
 
 from app.database.supabase_client import get_supabase_client
-from app.schemas.container import ContainerCreate
+from app.schemas.container import ContainerCreate, ContainerUpdate
 
 
 class ContainerService:
@@ -54,3 +54,19 @@ class ContainerService:
             .execute()
         )
         return bool(response.data)
+
+    def update_container(
+        self, user_id: str, container_id: UUID, payload: ContainerUpdate
+    ) -> Optional[Dict[str, Any]]:
+        client = self._require_client()
+        data = payload.model_dump(mode="json", exclude_unset=True)
+        if not data:
+            raise HTTPException(status_code=400, detail="No fields provided for update.")
+        response = (
+            client.table(self.TABLE)
+            .update(data)
+            .eq("id", str(container_id))
+            .eq("user_id", user_id)
+            .execute()
+        )
+        return response.data[0] if response.data else None

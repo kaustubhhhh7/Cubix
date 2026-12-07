@@ -67,3 +67,11 @@ class PackingResult:
     space_utilization: float = 0.0
     weight_utilization: float = 0.0
     execution_time_ms: float = 0.0
+
+    @property
+    def packed_count(self) -> int:
+        return len(self.placements)
+
+    @property
+    def unpacked_count(self) -> int:
+        return len(self.unpacked)

@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Cuboid, Lock, Mail, User } from 'lucide-react';
+import { Lock, Mail, User } from 'lucide-react';
+import { Button } from '../components/ui/Button';
+import cubixLogo from '../components/ui/Cubix Intelligent Storage Logo.png';
 import { supabase } from '../services/supabase';
 
 export function RegisterPage() {
@@ -45,64 +47,63 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-charcoal-950 px-4">
-      <div className="w-full max-w-md rounded-xl border border-charcoal-700 bg-charcoal-900 p-7">
-        <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-cyan-500/40 bg-cyan-500/10 text-cyan-400">
-            <Cuboid className="h-5 w-5" />
-          </div>
-          <div>
-            <h1 className="text-lg font-semibold text-slate-100">Create Cubix Account</h1>
-            <p className="text-xs text-slate-400">Provision your engineering workspace</p>
-          </div>
+    <div className="flex min-h-screen items-center justify-center bg-[#F8F7F2] px-4">
+      <div className="w-full max-w-md rounded-lg border border-[#E5E7E2] bg-white p-7">
+        <div className="mb-6 flex flex-col items-start gap-2 border-b border-[#E5E7E2] pb-5">
+          <img
+            src={cubixLogo}
+            alt="Cubix"
+            className="h-16 w-auto object-contain"
+          />
+          <p className="text-xs text-[#718087]">Create an account for logistics optimization access</p>
         </div>
 
         {error && (
-          <div className="mb-4 rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200">
+          <div className="mb-4 rounded-md border border-[#C77D62]/40 bg-[#F5E1D5] p-3 text-xs text-[#8F4C36]">
             {error}
           </div>
         )}
         {message && (
-          <div className="mb-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-200">
+          <div className="mb-4 rounded-md border border-[#426B62]/30 bg-[#DDEBE2] p-3 text-xs text-[#426B62]">
             {message}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">Full Name</label>
+            <label className="mb-1 block text-xs font-medium text-[#718087]">Full Name</label>
             <div className="relative">
-              <User className="absolute top-2.5 left-3 h-4 w-4 text-slate-500" />
+              <User className="absolute top-2.5 left-3 h-4 w-4 text-[#718087]" />
               <input
                 type="text"
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Alex Rivera"
-                className="w-full rounded-lg border border-charcoal-700 bg-charcoal-950 py-2 pr-3 pl-9 text-sm text-slate-100 placeholder:text-slate-600 focus:border-cyan-500 focus:outline-none"
+                className="h-9 w-full rounded-md border border-[#E5E7E2] bg-white pr-3 pl-9 text-sm text-[#263640] placeholder:text-[#929C9F] focus:border-[#426B62] focus:ring-2 focus:ring-[#DDEBE2] focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">Work Email</label>
+            <label className="mb-1 block text-xs font-medium text-[#718087]">Official Email</label>
             <div className="relative">
-              <Mail className="absolute top-2.5 left-3 h-4 w-4 text-slate-500" />
+              <Mail className="absolute top-2.5 left-3 h-4 w-4 text-[#718087]" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="engineer@company.com"
-                className="w-full rounded-lg border border-charcoal-700 bg-charcoal-950 py-2 pr-3 pl-9 text-sm text-slate-100 placeholder:text-slate-600 focus:border-cyan-500 focus:outline-none"
+                placeholder="operations@logistics.gov"
+                className="h-9 w-full rounded-md border border-[#E5E7E2] bg-white pr-3 pl-9 text-sm text-[#263640] placeholder:text-[#929C9F] focus:border-[#426B62] focus:ring-2 focus:ring-[#DDEBE2] focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">Password</label>
+            <label className="mb-1 block text-xs font-medium text-[#718087]">Password</label>
             <div className="relative">
-              <Lock className="absolute top-2.5 left-3 h-4 w-4 text-slate-500" />
+              <Lock className="absolute top-2.5 left-3 h-4 w-4 text-[#718087]" />
               <input
                 type="password"
                 required
@@ -110,30 +111,23 @@ export function RegisterPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Minimum 6 characters"
-                className="w-full rounded-lg border border-charcoal-700 bg-charcoal-950 py-2 pr-3 pl-9 text-sm text-slate-100 placeholder:text-slate-600 focus:border-cyan-500 focus:outline-none"
+                className="h-9 w-full rounded-md border border-[#E5E7E2] bg-white pr-3 pl-9 text-sm text-[#263640] placeholder:text-[#929C9F] focus:border-[#426B62] focus:ring-2 focus:ring-[#DDEBE2] focus:outline-none"
               />
             </div>
           </div>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-lg bg-electric-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-electric-500 disabled:opacity-50"
-          >
+          <Button type="submit" disabled={submitting} className="w-full">
             {submitting ? 'Creating account...' : 'Create Account'}
-          </button>
+          </Button>
         </form>
 
-        <div className="mt-5 flex items-center justify-between border-t border-charcoal-700/80 pt-4 text-xs text-slate-400">
+        <div className="mt-5 flex items-center justify-between border-t border-[#E5E7E2] pt-4 text-xs text-[#718087]">
           <span>
             Already registered?{' '}
-            <Link to="/login" className="font-medium text-cyan-400 hover:text-cyan-300">
+            <Link to="/login" className="font-medium text-[#334B5E] hover:text-[#426B62]">
               Sign in
             </Link>
           </span>
-          <Link to="/" className="text-slate-400 hover:text-slate-200">
-            Back to Dashboard
-          </Link>
         </div>
       </div>
     </div>

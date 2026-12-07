@@ -1,16 +1,13 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './hooks/useAuth';
 import { AppLayout } from './layouts/AppLayout';
-import { AlgorithmComparisonPage } from './pages/AlgorithmComparisonPage';
-import { AnalyticsPage } from './pages/AnalyticsPage';
-import { ContainerSetupPage } from './pages/ContainerSetupPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { LoginPage } from './pages/LoginPage';
-import { ObjectManagerPage } from './pages/ObjectManagerPage';
+import { PackingWorkspacePage } from './pages/PackingWorkspacePage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { RegisterPage } from './pages/RegisterPage';
-import { SettingsPage } from './pages/SettingsPage';
-import { Workspace3DPage } from './pages/Workspace3DPage';
+import { ResultsComparisonPage } from './pages/ResultsComparisonPage';
 
 export function App() {
   return (
@@ -20,15 +17,14 @@ export function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
 
-          <Route element={<AppLayout />}>
-            <Route path="/" element={<DashboardPage />} />
-            <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/containers" element={<ContainerSetupPage />} />
-            <Route path="/objects" element={<ObjectManagerPage />} />
-            <Route path="/workspace" element={<Workspace3DPage />} />
-            <Route path="/algorithms" element={<AlgorithmComparisonPage />} />
-            <Route path="/analytics" element={<AnalyticsPage />} />
-            <Route path="/settings" element={<SettingsPage />} />
+          <Route element={<ProtectedRoute />}>
+            <Route element={<AppLayout />}>
+              <Route path="/" element={<DashboardPage />} />
+              <Route path="/projects" element={<ProjectsPage />} />
+              <Route path="/workspace" element={<PackingWorkspacePage />} />
+              <Route path="/workspace/:projectId" element={<PackingWorkspacePage />} />
+              <Route path="/results" element={<ResultsComparisonPage />} />
+            </Route>
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

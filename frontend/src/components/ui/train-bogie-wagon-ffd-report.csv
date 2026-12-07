@@ -1,0 +1,26 @@
+﻿CUBIX - 3D STORAGE OPTIMIZATION REPORT
+Generated At,2026-12-05T23:34:20.668Z
+
+CONTAINER & SUMMARY
+Container Name,Train Bogie Wagon
+Dimensions (cm),100 x 280 x 200
+Max Weight (kg),5800
+Algorithm,FFD
+Space Utilization (%),4.82
+Weight Utilization (%),1.72
+Packed Objects,10
+Unpacked Objects,0
+Execution Time (ms),0.92
+
+PACKED PLACEMENTS
+Step,Object,Instance,X (cm),Y (cm),Z (cm),Dim X (cm),Dim Y (cm),Dim Z (cm),Rotation
+1,Cargo 5,1,0,0,0,30,30,30,LWH
+2,Cargo 8,1,30,0,0,30,30,30,LWH
+3,Cargo 4,1,60,0,0,30,30,30,LWH
+4,Cargo 6,1,0,30,0,30,30,30,LWH
+5,Cargo 10,1,30,30,0,30,30,30,LWH
+6,Cargo 3,1,60,30,0,30,30,30,LWH
+7,Cargo 2,1,0,60,0,30,30,30,LWH
+8,Cargo 9,1,30,60,0,30,30,30,LWH
+9,Cargo 1,1,60,60,0,30,30,30,LWH
+10,Cargo 7,1,0,90,0,30,30,30,LWH

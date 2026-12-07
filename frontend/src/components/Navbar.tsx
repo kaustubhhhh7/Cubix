@@ -1,85 +1,74 @@
-import { Link } from 'react-router-dom';
-import { LogIn, LogOut, Menu, Plus, Server } from 'lucide-react';
+import { ChevronRight, LogOut, Menu, Server } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { cn } from '../utils/cn';
 
 interface NavbarProps {
   title: string;
-  subtitle?: string;
+  breadcrumb: string;
   apiConnected: boolean | null;
   onOpenMobileNav: () => void;
 }
 
-export function Navbar({ title, subtitle, apiConnected, onOpenMobileNav }: NavbarProps) {
+export function Navbar({ title, breadcrumb, apiConnected, onOpenMobileNav }: NavbarProps) {
   const { user, signOut } = useAuth();
 
   return (
-    <header className="flex h-16 shrink-0 items-center justify-between border-b border-charcoal-700/80 bg-charcoal-900/90 px-4 backdrop-blur-sm sm:px-6">
+    <header className="flex h-16 shrink-0 items-center justify-between border-b border-[#E5E7E2] bg-white px-4 sm:px-6">
       <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={onOpenMobileNav}
-          className="rounded-lg border border-charcoal-700 bg-charcoal-850 p-2 text-slate-300 hover:border-charcoal-700 hover:bg-charcoal-800 lg:hidden"
+          className="rounded-md border border-[#E5E7E2] bg-white p-2 text-[#263640] hover:bg-[#F0F2EF] lg:hidden"
           aria-label="Open navigation"
         >
           <Menu className="h-4 w-4" />
         </button>
 
         <div>
-          <h1 className="text-base font-semibold tracking-tight text-slate-100 sm:text-lg">
-            {title}
-          </h1>
-          {subtitle && <p className="hidden text-xs text-slate-400 sm:block">{subtitle}</p>}
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#718087]">
+            <span>Cubix</span>
+            <ChevronRight className="h-3 w-3" />
+            <span className="text-[#426B62]">{breadcrumb}</span>
+          </div>
+          <h1 className="text-base font-semibold tracking-tight text-[#263640]">{title}</h1>
         </div>
       </div>
 
       <div className="flex items-center gap-3">
         <div
           className={cn(
-            'hidden items-center gap-2 rounded-md border px-2.5 py-1 text-xs font-medium sm:flex',
+            'hidden items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium sm:flex',
             apiConnected === true
-              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+              ? 'border-[#426B62]/25 bg-[#DDEBE2] text-[#426B62]'
               : apiConnected === false
-                ? 'border-amber-500/30 bg-amber-500/10 text-amber-300'
-                : 'border-charcoal-700 bg-charcoal-850 text-slate-400'
+                ? 'border-[#C77D62]/30 bg-[#F5E1D5] text-[#8F4C36]'
+                : 'border-[#E5E7E2] bg-[#F0F2EF] text-[#718087]'
           )}
         >
           <Server className="h-3.5 w-3.5" />
           <span>
             {apiConnected === true
-              ? 'API Online'
+              ? 'Engine Connected'
               : apiConnected === false
-                ? 'API Offline'
-                : 'Checking API'}
+                ? 'Engine Offline'
+                : 'Checking Engine'}
           </span>
         </div>
 
-        <Link
-          to="/projects"
-          className="inline-flex items-center gap-1.5 rounded-lg bg-electric-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-electric-500"
-        >
-          <Plus className="h-3.5 w-3.5" />
-          <span>New Project</span>
-        </Link>
-
-        {user ? (
-          <button
-            type="button"
-            onClick={() => void signOut()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-charcoal-700 bg-charcoal-850 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-charcoal-800 hover:text-white"
-          >
-            <LogOut className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Sign Out</span>
-          </button>
-        ) : (
-          <Link
-            to="/login"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-charcoal-700 bg-charcoal-850 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-cyan-500/40 hover:text-cyan-300"
-          >
-            <LogIn className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Sign In</span>
-          </Link>
+        {user && (
+          <span className="hidden text-xs font-medium text-[#718087] md:inline">
+            {user.email}
+          </span>
         )}
+
+        <button
+          type="button"
+          onClick={() => void signOut()}
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#E5E7E2] bg-white px-3 text-xs font-medium text-[#263640] transition-colors hover:bg-[#F0F2EF]"
+        >
+          <LogOut className="h-3.5 w-3.5 text-[#718087]" />
+          <span className="hidden sm:inline">Sign Out</span>
+        </button>
       </div>
     </header>
   );
